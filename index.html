@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Meu Melhor Eu — Autocuidado no seu ritmo</title>
+  <style>
+    :root {
+      --bg: #f5f7f4;
+      --surface: #ffffff;
+      --surface-soft: #eef4ef;
+      --ink: #1e3028;
+      --muted: #718078;
+      --line: #e5ebe6;
+      --green: #347b5b;
+      --green-dark: #245b42;
+      --mint: #dcefe3;
+      --lavender: #eee9fb;
+      --peach: #fff0e5;
+      --yellow: #fbf3d8;
+      --shadow: 0 12px 34px rgba(31, 55, 42, .07);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 250px 1fr; }
+    aside {
+      background: #fff; border-right: 1px solid var(--line); padding: 28px 18px;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .brand { display:flex; align-items:center; gap:11px; padding: 0 10px; }
+    .brand-mark {
+      width: 42px; height:42px; border-radius: 14px; background: var(--green);
+      color:#fff; display:grid; place-items:center; font-size:21px;
+    }
+    .brand strong { display:block; font-size:16px; letter-spacing:-.3px; }
+    .brand small { color:var(--muted); font-size:11px; }
+    .nav-label { color:#9aa69f; font-size:10px; font-weight:800; letter-spacing:1.3px; padding:0 12px; }
+    nav { display:grid; gap:7px; }
+    .nav-btn {
+      border:0; background:transparent; color:#65746b; padding:12px 13px; border-radius:13px;
+      text-align:left; display:flex; align-items:center; gap:12px; font-weight:650; font-size:13px;
+    }
+    .nav-btn span { width:20px; text-align:center; font-size:17px; }
+    .nav-btn.active, .nav-btn:hover { background:var(--surface-soft); color:var(--green-dark); }
+    .sidebar-note {
+      margin-top:auto; padding:16px; background:linear-gradient(145deg,#edf5ef,#f4f1fb);
+      border-radius:16px; color:#53675b; font-size:12px; line-height:1.55;
+    }
+    .sidebar-note b { display:block; color:var(--ink); margin-bottom:5px; }
+    main { padding: 34px clamp(20px, 4vw, 58px) 55px; max-width:1500px; width:100%; margin:auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:30px; }
+    .eyebrow { color:var(--green); font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
+    h1 { margin:7px 0 5px; font-size:clamp(25px,3vw,34px); letter-spacing:-1.2px; }
+    .subtitle { color:var(--muted); font-size:14px; margin:0; }
+    .profile { display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); padding:8px 12px 8px 8px; border-radius:30px; }
+    .avatar { width:34px;height:34px;border-radius:50%;background:var(--lavender);display:grid;place-items:center; }
+    .profile-name-wrap { min-width:0; display:flex; align-items:center; } .profile .profile-name { display:block; color:var(--ink); font-size:12px; font-weight:700; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .profile strong { font-size:12px; }
+    .page { display:none; animation:fade .2s ease; }
+    .page.active { display:block; }
+    @keyframes fade { from{opacity:.5;transform:translateY(4px)} to{opacity:1;transform:none} }
+    .grid { display:grid; gap:18px; }
+    .stats { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:20px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:21px; box-shadow:var(--shadow); }
+    .stat { display:flex; align-items:center; justify-content:space-between; min-height:112px; }
+    .stat-label { color:var(--muted); font-size:12px; font-weight:650; }
+    .stat-value { font-size:27px; font-weight:800; letter-spacing:-1px; margin-top:8px; }
+    .stat-icon { width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:19px; }
+    .mint { background:var(--mint); } .lav {background:var(--lavender)} .peach {background:var(--peach)} .yellow{background:var(--yellow)}
+    .dashboard-grid { grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr); align-items:start; }
+    .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    h2 { margin:0; font-size:17px; letter-spacing:-.4px; }
+    .muted { color:var(--muted); font-size:12px; }
+    .text-btn { color:var(--green); border:0; background:transparent; font-weight:750; font-size:12px; }
+    .welcome {
+      background:linear-gradient(115deg,#e5f1e8,#f0edf9); border:0; padding:26px;
+      display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:20px;
+    }
+    .welcome h2 { font-size:21px; margin-bottom:7px; }
+    .welcome p { color:#62736a; font-size:13px; line-height:1.55; max-width:510px; margin:0; }
+    .welcome-art { font-size:52px; padding:8px 18px; }
+    .progress-track { height:9px; border-radius:20px; background:#edf1ed; overflow:hidden; margin:12px 0 8px; }
+    .progress-fill { height:100%; width:0%; background:var(--green); border-radius:20px; transition:width .25s; }
+    .task-list { display:grid; gap:10px; }
+    .task {
+      display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--line); border-radius:14px;
+      transition:.2s; cursor:pointer;
+    }
+    .task:hover { border-color:#b8d2c0; background:#fbfdfb; }
+    .task.done { background:#f4f8f4; }
+    .check {
+      width:22px;height:22px;border:1.5px solid #cbd6ce;border-radius:7px;display:grid;place-items:center;
+      flex:0 0 auto;color:white;font-size:13px;
+    }
+    .task.done .check { background:var(--green);border-color:var(--green); }
+    .task-copy { flex:1; min-width:0; }
+    .task-copy strong { display:block;font-size:12px; }
+    .task-copy small { color:var(--muted);font-size:11px; }
+    .xp { color:var(--green);font-size:11px;font-weight:800;white-space:nowrap; }
+    .mood-row { display:grid;grid-template-columns:repeat(5,1fr);gap:7px; }
+    .mood {
+      border:1px solid var(--line); background:#fff; border-radius:13px; padding:12px 3px; text-align:center;
+      color:var(--muted); font-size:11px;
+    }
+    .mood span { display:block;font-size:23px;margin-bottom:5px; }
+    .mood.selected { border-color:var(--green);background:#f0f7f1;color:var(--green-dark); }
+    .quote { margin-top:17px;padding:15px;border-radius:14px;background:#faf8ff;color:#655b7e;font-size:12px;line-height:1.6; }
+    .section-title { margin:5px 0 18px; }
+    .section-title p { margin:6px 0 0;color:var(--muted);font-size:13px; }
+    .challenge-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .challenge { display:flex;flex-direction:column;gap:13px; }
+    .challenge-top { display:flex;justify-content:space-between;align-items:center; }
+    .challenge-icon { width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:20px; }
+    .tag { font-size:10px;font-weight:750;padding:6px 9px;border-radius:20px;background:var(--surface-soft);color:var(--green-dark); }
+    .challenge h3 { margin:0;font-size:15px; }
+    .challenge p { margin:0;color:var(--muted);font-size:12px;line-height:1.55; }
+    .primary {
+      border:0;background:var(--green);color:#fff;border-radius:11px;padding:11px 15px;font-size:12px;font-weight:750;
+    }
+    .primary:hover { background:var(--green-dark); }
+    .primary:disabled { background:#c8d5cc;cursor:default; }
+    .secondary { border:1px solid var(--line);background:#fff;color:var(--green-dark);border-radius:11px;padding:10px 14px;font-size:12px;font-weight:700; }
+    .journal-layout { grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr); }
+    label { display:block;font-size:12px;font-weight:750;margin:0 0 8px; }
+    textarea, input[type="text"] {
+      width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fcfdfc;color:var(--ink);
+      outline:none;resize:vertical;font-size:13px;
+    }
+    textarea:focus,input:focus { border-color:#8ab69a;box-shadow:0 0 0 3px #e7f2ea; }
+    textarea { min-height:145px; }
+    .field { margin-bottom:17px; }
+    .entry { padding:14px 0;border-bottom:1px solid var(--line); }
+    .entry:last-child { border:0; }
+    .entry time { color:var(--muted);font-size:10px; }
+    .entry p { font-size:12px;line-height:1.6;margin:7px 0 0;white-space:pre-wrap; }
+    .badges { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .badge-card { text-align:center;padding:22px 12px; }
+    .badge-art { width:58px;height:58px;margin:0 auto 12px;border-radius:19px;display:grid;place-items:center;font-size:27px;background:var(--yellow); }
+    .badge-card h3 { font-size:13px;margin:0 0 5px; }
+    .badge-card p { font-size:11px;color:var(--muted);margin:0;line-height:1.5; }
+    .badge-card.locked { opacity:.45;filter:grayscale(.6); }
+    .notice { padding:13px 15px;background:#f6f8f6;border-radius:12px;color:#66756c;font-size:11px;line-height:1.6;margin-top:18px; }
+    .toast { position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#213b2c;color:white;padding:12px 18px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:10; }
+    .toast.show { opacity:1;transform:translate(-50%,0); }
+    .mobile-menu { display:none; }
+    .profile { cursor:pointer; border:1px solid var(--line); }
+    .profile:hover { border-color:#b8d2c0; }
+    .profile-name { max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .date-field { position:relative; }
+    input[type="date"] { width:100%; min-height:46px; border:1px solid var(--line); border-radius:13px; padding:11px 42px 11px 13px; background:linear-gradient(135deg,#fbfdfb,#f5f8f5); color:var(--ink); font-size:13px; font-weight:600; outline:none; color-scheme:light; }
+    input[type="date"]:focus { border-color:#8ab69a; box-shadow:0 0 0 3px #e7f2ea; }
+    input[type="date"]::-webkit-calendar-picker-indicator { cursor:pointer; opacity:.75; padding:5px; border-radius:8px; background-color:#e8f2eb; }
+    .date-hint { display:block; margin-top:7px; color:var(--muted); font-size:10px; line-height:1.4; }
+    .welcome-overlay { position:fixed; inset:0; z-index:30; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(24,43,32,.48); backdrop-filter:blur(5px); }
+    .welcome-overlay.show { display:flex; }
+    .welcome-modal { width:min(100%,460px); background:#fff; border:1px solid var(--line); border-radius:24px; padding:clamp(24px,5vw,38px); box-shadow:0 24px 80px rgba(20,40,28,.2); }
+    .welcome-modal .brand-mark { margin-bottom:22px; }
+    .welcome-modal h2 { font-size:25px; letter-spacing:-.8px; margin:8px 0; }
+    .welcome-modal p { color:var(--muted); font-size:13px; line-height:1.65; margin:0 0 22px; }
+    .welcome-modal .field { margin-bottom:18px; }
+    .welcome-modal input { font-size:15px; padding:14px; }
+    .welcome-modal .primary { width:100%; padding:13px; font-size:13px; }
+    .privacy-note { color:var(--muted); font-size:10px; line-height:1.5; margin-top:13px; }
+    .daily-quote { margin-top:18px; padding:20px 22px; border-radius:18px; background:linear-gradient(120deg,#f4efff,#fff5ec); border:1px solid #eee7f7; }
+    .daily-quote .quote-mark { font-size:25px; color:#8a79aa; line-height:1; }
+    .daily-quote blockquote { margin:8px 0 10px; color:#514667; font-size:15px; line-height:1.6; font-weight:650; }
+    .daily-quote small { color:#817694; font-size:11px; }
+    .goal-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .goal-form .field { margin:0; }
+    .goal-form .wide { grid-column:1/-1; }
+    .goal-list { display:grid; gap:11px; }
+    .goal-item { display:flex; align-items:flex-start; gap:12px; border:1px solid var(--line); border-radius:14px; padding:14px; }
+    .goal-item.done { background:#f4f8f4; }
+    .goal-check { width:24px; height:24px; flex:0 0 auto; border:1.5px solid #cbd6ce; border-radius:8px; background:white; color:white; display:grid; place-items:center; }
+    .goal-item.done .goal-check { background:var(--green); border-color:var(--green); }
+    .goal-copy { flex:1; min-width:0; }
+    .goal-copy strong { display:block; font-size:13px; }
+    .goal-copy p { color:var(--muted); font-size:12px; line-height:1.5; margin:5px 0 0; white-space:pre-wrap; }
+    .goal-copy small { display:block; color:var(--muted); font-size:10px; margin-top:7px; }
+    .goal-actions { display:flex; gap:7px; flex-wrap:wrap; }
+    .danger-btn { border:1px solid #f0dddd; background:#fffafa; color:#9a5555; border-radius:10px; padding:8px 10px; font-size:11px; font-weight:700; }
+    .empty-state { padding:22px; text-align:center; color:var(--muted); background:#fafcf9; border:1px dashed #dce6de; border-radius:14px; font-size:12px; line-height:1.6; }
+    @media(max-width:650px) { .goal-form { grid-template-columns:1fr; } .goal-form .wide { grid-column:auto; } }
+    .undo-btn { border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:10px; padding:7px 10px; font-size:11px; font-weight:700; white-space:nowrap; }
+    .undo-btn:hover { border-color:#e3cfcf; color:#9a5555; background:#fffafa; }
+    .cal-layout { grid-template-columns:minmax(0,1.5fr) minmax(270px,.9fr); align-items:start; }
+    .cal-nav { display:flex; align-items:center; gap:8px; }
+    .cal-nav h2 { flex:1; text-align:center; }
+    .cal-arrow { width:36px; height:36px; border:1px solid var(--line); background:#fff; border-radius:11px; color:var(--green-dark); font-size:16px; font-weight:800; }
+    .cal-arrow:hover { background:var(--surface-soft); }
+    .cal-weekdays, .cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+    .cal-weekdays { margin:14px 0 6px; }
+    .cal-weekdays span { text-align:center; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.8px; }
+    .cal-day { min-height:62px; border:1px solid var(--line); background:#fff; border-radius:13px; padding:6px 7px; display:flex; flex-direction:column; justify-content:space-between; text-align:left; color:var(--ink); }
+    .cal-day:hover { border-color:#b8d2c0; background:#fbfdfb; }
+    .cal-day.today { border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green); }
+    .cal-day.selected { background:var(--mint); border-color:var(--green); }
+    .cal-day.future .cal-num { color:#a7b2ab; }
+    .cal-top { display:flex; justify-content:space-between; align-items:flex-start; gap:2px; }
+    .cal-num { font-size:12px; font-weight:750; }
+    .cal-mood { font-size:15px; line-height:1; }
+    .cal-inds { display:flex; gap:4px; flex-wrap:wrap; min-height:16px; }
+    .cal-ind { min-width:16px; height:16px; padding:0 4px; border-radius:8px; font-size:9px; font-weight:800; display:grid; place-items:center; color:#fff; }
+    .cal-ind.task { background:var(--green); }
+    .cal-ind.diary { background:#8a79aa; }
+    .cal-legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:14px; color:var(--muted); font-size:11px; align-items:center; }
+    .cal-legend .cal-ind { display:inline-grid; vertical-align:middle; margin-right:4px; }
+    .day-section { margin-top:18px; }
+    .day-section h3 { font-size:11px; margin:0 0 9px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+    .day-item { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; margin-bottom:8px; font-size:12px; }
+    .day-item .day-icon { width:30px; height:30px; border-radius:10px; display:grid; place-items:center; font-size:15px; flex:0 0 auto; }
+    .day-item strong { flex:1; min-width:0; font-size:12px; }
+    .day-mood { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; font-size:13px; font-weight:700; }
+    .day-mood span { font-size:24px; }
+    .day-entry { padding:12px; border:1px solid var(--line); border-radius:12px; margin-bottom:8px; background:#fcfdfc; }
+    .day-entry time { color:var(--muted); font-size:10px; }
+    .day-entry p { margin:6px 0 0; font-size:12px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .day-empty { color:var(--muted); font-size:12px; padding:2px 2px 0; }
+    @media(max-width:900px) { .cal-layout { grid-template-columns:1fr; } }
+    @media(max-width:650px) {
+      .cal-weekdays, .cal-grid { gap:3px; }
+      .cal-day { min-height:50px; padding:4px 4px; border-radius:10px; }
+      .cal-mood { font-size:12px; }
+      .cal-ind { min-width:13px; height:13px; font-size:8px; padding:0 3px; }
+    }
+    @media(max-width:900px) {
+      .app { grid-template-columns:1fr; }
+      aside { padding:13px 16px;border-right:0;border-bottom:1px solid var(--line);gap:12px; }
+      .brand { padding:0 4px; }
+      .nav-label,.sidebar-note { display:none; }
+      nav { display:flex;overflow:auto;padding-bottom:2px; }
+      .nav-btn { white-space:nowrap;padding:9px 11px; }
+      main { padding-top:25px; }
+    }
+    @media(max-width:650px) {
+      .stats { grid-template-columns:1fr;gap:10px; }
+      .stat { min-height:82px;padding:16px; }
+      .dashboard-grid,.journal-layout,.challenge-grid { grid-template-columns:1fr; }
+      .badges { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .topbar { align-items:flex-start; }
+      .profile { padding:6px 10px 6px 6px; gap:8px; max-width: min(58vw, 230px); }
+      .profile > div:last-child { display:block; min-width:0; }
+      .profile-name { max-width:105px; font-size:11px; }
+      .profile .profile-name { max-width:105px; font-size:11px; }
+      .welcome { padding:20px; }
+      .welcome-art { font-size:38px;padding:0; }
+      .mood-row { gap:4px; }
+      .mood { font-size:9px;padding:10px 1px; }
+      .mood span { font-size:20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <div class="brand-mark">✿</div>
+      <div><strong>Meu Melhor Eu</strong><small>autocuidado no seu ritmo</small></div>
+    </div>
+    <div class="nav-label">MENU PRINCIPAL</div>
+    <nav>
+      <button class="nav-btn active" data-page="inicio"><span>⌂</span> Visão geral</button>
+      <button class="nav-btn" data-page="desafios"><span>◎</span> Desafios</button>
+      <button class="nav-btn" data-page="metas"><span>✧</span> Minhas metas</button>
+      <button class="nav-btn" data-page="diario"><span>♡</span> Diário</button>
+      <button class="nav-btn" data-page="calendario"><span>▦</span> Calendário</button>
+      <button class="nav-btn" data-page="conquistas"><span>✧</span> Conquistas</button>
+    </nav>
+    <div class="sidebar-note">
+      <b>Um passo de cada vez.</b>
+      Cuidar de si não é uma competição. Cada pequena atitude pode ser um começo.
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" id="todayLabel">SEU ESPAÇO DE CUIDADO</div>
+        <h1 id="pageTitle">Olá! Que bom ter você aqui.</h1>
+        <p class="subtitle" id="pageSubtitle">Pequenas atitudes também são grandes conquistas.</p>
+      </div>
+      <button class="profile" id="editProfile" type="button" aria-label="Editar meu perfil">
+        <div class="avatar">🌿</div>
+        <div class="profile-name-wrap"><strong class="profile-name" id="profileName">Minha jornada</strong></div>
+      </button>
+    </header>
+
+    <section class="page active" id="page-inicio">
+      <div class="card welcome">
+        <div>
+          <div class="eyebrow">UM CONVITE PARA HOJE</div>
+          <h2 id="welcomeHeading">Seu bem-estar merece atenção.</h2>
+          <p>Escolha pequenas ações possíveis para o seu dia. Não existe perfeição por aqui: o importante é respeitar seu próprio ritmo.</p>
+        </div>
+        <div class="welcome-art">🌱</div>
+      </div>
+
+      <div class="grid stats">
+        <div class="card stat"><div><div class="stat-label">Pontos de jornada</div><div class="stat-value" id="pointsValue">0 XP</div></div><div class="stat-icon mint">✧</div></div>
+        <div class="card stat"><div><div class="stat-label">Desafios concluídos</div><div class="stat-value" id="completedValue">0</div></div><div class="stat-icon lav">✓</div></div>
+        <div class="card stat"><div><div class="stat-label">Nível atual</div><div class="stat-value" id="levelValue">Iniciante</div></div><div class="stat-icon peach">🌼</div></div>
+      </div>
+
+      <div class="grid dashboard-grid">
+        <div class="card">
+          <div class="card-head"><div><h2>Seus pequenos passos</h2><div class="muted" style="margin-top:5px">Desafios disponíveis para hoje</div></div><button class="text-btn" data-goto="desafios">Ver todos →</button></div>
+          <div class="muted" id="progressLabel">0 de 5 concluídos</div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="task-list" id="todayTasks"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2>Como você está?</h2><div class="muted" style="margin-top:5px">Registrar meu sentimento de hoje</div></div></div>
+          <div class="mood-row" id="moodChoices">
+            <button class="mood" data-mood="Muito bem"><span>😄</span>Bem</button>
+            <button class="mood" data-mood="Tranquilo"><span>🙂</span>Tranquilo</button>
+            <button class="mood" data-mood="Neutro"><span>😐</span>Neutro</button>
+            <button class="mood" data-mood="Cansado"><span>😔</span>Cansado</button>
+            <button class="mood" data-mood="Difícil"><span>😟</span>Difícil</button>
+          </div>
+          <div class="quote">“Você não precisa dar conta de tudo hoje. Permita-se começar pelo que é possível.”</div>
+          <div class="muted" id="moodFeedback" style="margin-top:10px">Seu registro é privado neste dispositivo.</div>
+        </div>
+      </div>
+      <div class="daily-quote">
+        <div class="quote-mark">“ ”</div>
+        <blockquote id="dailyQuoteText">Pequenos passos também são progresso.</blockquote>
+        <small id="dailyQuoteAuthor">Mensagem do dia</small>
+      </div>
+      <div class="notice">Este site é um protótipo educativo de incentivo ao autocuidado. Não realiza diagnóstico, não substitui acompanhamento psicológico e não é uma ferramenta de emergência.</div>
+    </section>
+
+    <section class="page" id="page-desafios">
+      <div class="section-title"><div class="eyebrow">PRÁTICAS POSSÍVEIS</div><h1>Desafios de autocuidado</h1><p>Escolha atividades que façam sentido para você. Você pode avançar no seu próprio ritmo.</p></div>
+      <div class="grid challenge-grid" id="challengeGrid"></div>
+      <div class="notice">As atividades são sugestões gerais. Adapte ou pule qualquer desafio que não seja adequado à sua realidade.</div>
+    </section>
+
+    <section class="page" id="page-metas">
+      <div class="section-title"><div class="eyebrow">SEUS PLANOS, SEU RITMO</div><h1>Minhas metas pessoais</h1><p>Transforme uma intenção em um pequeno passo possível. Suas metas são privadas e ficam salvas neste navegador.</p></div>
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-head"><div><h2>Adicionar uma meta ou desafio</h2><div class="muted" style="margin-top:5px">Escolha algo que seja importante e realista para você.</div></div><span class="tag">Do seu jeito</span></div>
+        <div class="goal-form">
+          <div class="field wide"><label for="goalTitle">Qual é sua meta?</label><input id="goalTitle" type="text" maxlength="90" placeholder="Ex.: reservar 15 minutos para ler" /></div>
+          <div class="field"><label for="goalDescription">Como pretende começar? (opcional)</label><textarea id="goalDescription" style="min-height:90px" maxlength="400" placeholder="Descreva um primeiro passo..."></textarea></div>
+          <div class="field"><label for="goalDate">Prazo <span style="font-weight:500;color:var(--muted)">(opcional)</span></label><div class="date-field"><input id="goalDate" type="date" aria-label="Escolher prazo da meta" /></div><small class="date-hint">Escolha uma data que respeite seu ritmo. Você pode deixar em branco.</small></div>
+          <div class="wide"><button class="primary" id="addGoal" type="button">＋ Adicionar minha meta</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Minha lista de metas</h2><div class="muted" style="margin-top:5px">Marque cada meta quando sentir que a concluiu.</div></div><span class="tag" id="goalCount">0 metas</span></div>
+        <div class="goal-list" id="goalList"><div class="empty-state">Suas metas aparecerão aqui. Comece adicionando uma meta pequena e possível. 🌱</div></div>
+      </div>
+      <div class="notice">As metas não precisam ser grandes nem cumpridas em um prazo rígido. Você pode editar suas prioridades, pausar ou excluir uma meta quando fizer sentido.</div>
+    </section>
+
+    <section class="page" id="page-diario">
+      <div class="section-title"><div class="eyebrow">AUTOCONHECIMENTO</div><h1>Diário de autoestima</h1><p>Um espaço para registrar pensamentos, sentimentos e pequenas conquistas.</p></div>
+      <div class="grid journal-layout">
+        <div class="card">
+          <div class="field"><label for="journalText">O que você gostaria de registrar hoje?</label><textarea id="journalText" placeholder="Hoje eu percebi que...&#10;Uma coisa que fiz por mim foi...&#10;Algo de que me orgulho é..."></textarea></div>
+          <div class="field"><label for="journalPrompt">Pergunta para refletir (opcional)</label><input id="journalPrompt" type="text" placeholder="Ex.: O que eu diria a um amigo na minha situação?"></div>
+          <button class="primary" id="saveJournal">Salvar reflexão</button>
+          <div class="muted" style="margin-top:10px">Seus registros ficam salvos apenas neste navegador.</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Minhas reflexões</h2><span class="tag" id="entryCount">0 registros</span></div>
+          <div id="journalEntries"><p class="muted">Suas reflexões salvas aparecerão aqui.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-calendario">
+      <div class="section-title"><div class="eyebrow">SUA JORNADA AO LONGO DO TEMPO</div><h1>Calendário</h1><p>Navegue pelos meses e reveja os desafios, o humor e as reflexões de cada dia.</p></div>
+      <div class="grid cal-layout">
+        <div class="card">
+          <div class="cal-nav">
+            <button class="cal-arrow" id="calPrev" type="button" aria-label="Mês anterior">‹</button>
+            <h2 id="calTitle" aria-live="polite"></h2>
+            <button class="cal-arrow" id="calNext" type="button" aria-label="Próximo mês">›</button>
+          </div>
+          <div style="text-align:center;margin-top:6px"><button class="text-btn" id="calToday" type="button">Ir para hoje</button></div>
+          <div class="cal-weekdays" aria-hidden="true"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend"><span><span class="cal-ind task">3</span>desafios concluídos</span><span><span class="cal-ind diary">✎</span>reflexões no diário</span><span>😄 humor do dia</span></div>
+        </div>
+        <div class="card" id="dayDetail" aria-live="polite"></div>
+      </div>
+      <div class="notice">O calendário é apenas para consulta. Dias sem registro são normais: pausas também fazem parte do cuidado.</div>
+    </section>
+
+    <section class="page" id="page-conquistas">
+      <div class="section-title"><div class="eyebrow">CADA PASSO CONTA</div><h1>Minhas conquistas</h1><p>Reconheça sua participação. Os pontos representam atividades concluídas, não seu valor pessoal.</p></div>
+      <div class="grid stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="card stat"><div><div class="stat-label">Pontos acumulados</div><div class="stat-value" id="achievementPoints">0 XP</div></div><div class="stat-icon yellow">🏅</div></div>
+        <div class="card stat"><div><div class="stat-label">Atividades realizadas</div><div class="stat-value" id="achievementCompleted">0</div></div><div class="stat-icon mint">🌱</div></div>
+      </div>
+      <div class="grid badges" id="badgeGrid"></div>
+      <div class="notice">Não há ranking nem comparação com outras pessoas. Pausas e dias difíceis também fazem parte do autocuidado.</div>
+    </section>
+  </main>
+</div>
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+  <div class="welcome-modal">
+    <div class="brand-mark">✿</div>
+    <div class="eyebrow">SEU ESPAÇO, SEU RITMO</div>
+    <h2 id="onboardingTitle">Boas-vindas ao Meu Melhor Eu!</h2>
+    <p>Este é um espaço para acompanhar pequenas práticas de autocuidado e reflexão. Vamos começar com uma informação simples.</p>
+    <div class="field"><label for="participantName">Como você gostaria de ser chamado(a)?</label><input id="participantName" type="text" maxlength="40" autocomplete="given-name" placeholder="Digite seu nome" /></div>
+    <button class="primary" id="startJourney" type="button">Começar minha jornada</button>
+    <div class="privacy-note">Seu nome e seus registros ficam salvos somente neste navegador. Evite inserir informações íntimas ou dados sensíveis.</div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = "meuMelhorEu_v1";
+  const tasks = [
+    {id:"pausa", icon:"☕", title:"Faça uma pausa consciente", desc:"Reserve alguns minutos para respirar e desacelerar.", category:"Pausa", xp:10, tone:"peach"},
+    {id:"agua", icon:"💧", title:"Cuide da sua hidratação", desc:"Faça uma pausa para beber água, respeitando suas necessidades.", category:"Corpo", xp:10, tone:"mint"},
+    {id:"qualidade", icon:"🌷", title:"Reconheça uma qualidade sua", desc:"Pense em uma característica sua que merece reconhecimento.", category:"Autoestima", xp:15, tone:"lav"},
+    {id:"movimento", icon:"🚶", title:"Movimente-se de um jeito agradável", desc:"Se for possível, faça um alongamento ou uma caminhada leve.", category:"Corpo", xp:15, tone:"yellow"},
+    {id:"gratidao", icon:"✍️", title:"Registre algo positivo", desc:"Anote uma pequena coisa do dia que você gostaria de valorizar.", category:"Reflexão", xp:10, tone:"lav"},
+    {id:"limites", icon:"🧭", title:"Respeite um limite pessoal", desc:"Observe uma necessidade sua e pense em como comunicá-la.", category:"Autonomia", xp:15, tone:"mint"},
+    {id:"descanso", icon:"🌙", title:"Prepare um momento de descanso", desc:"Escolha uma atividade tranquila para encerrar o dia.", category:"Descanso", xp:10, tone:"peach"},
+    {id:"apoio", icon:"💬", title:"Conecte-se com alguém", desc:"Se desejar, converse com uma pessoa de confiança.", category:"Relações", xp:15, tone:"yellow"}
+  ];
+  const dailyQuotes = [
+    {text:"Você não precisa resolver tudo hoje. Um passo possível já é um começo.", author:"Mensagem de autocuidado"},
+    {text:"Respeitar seus limites também é uma forma de coragem.", author:"Mensagem de autocuidado"},
+    {text:"Seu valor não depende da sua produtividade.", author:"Mensagem de autoestima"},
+    {text:"Pequenas atitudes consistentes podem abrir espaço para mudanças.", author:"Mensagem de incentivo"},
+    {text:"Permita-se recomeçar quantas vezes forem necessárias.", author:"Mensagem de autocuidado"},
+    {text:"Você merece oferecer a si a mesma gentileza que oferece a alguém querido.", author:"Mensagem de autoestima"},
+    {text:"Descansar também faz parte do caminho.", author:"Mensagem de autocuidado"},
+    {text:"Não compare seu capítulo atual com a história de outra pessoa.", author:"Mensagem de reflexão"},
+    {text:"Reconheça o que você conseguiu fazer, mesmo que pareça pequeno.", author:"Mensagem de incentivo"},
+    {text:"Cuidar de si é uma prática, não uma cobrança.", author:"Mensagem de autocuidado"},
+    {text:"Hoje pode ser um bom dia para dar um passo em direção ao que importa.", author:"Mensagem de incentivo"},
+    {text:"Você pode ajustar a rota sem desistir de si.", author:"Mensagem de reflexão"}
+  ];
+  function renderDailyQuote() {
+    const dateKey = new Date().toLocaleDateString("en-CA");
+    const seed = dateKey.split("-").join("").split("").reduce((sum, digit) => sum + Number(digit), 0);
+    const quote = dailyQuotes[seed % dailyQuotes.length];
+    document.getElementById("dailyQuoteText").textContent = `“${quote.text}”`;
+    document.getElementById("dailyQuoteAuthor").textContent = quote.author;
+  }
+  const defaultState = { points:0, completed:[], moods:{}, journal:[], profileName:"", personalGoals:[] };
+  let state;
+  try { state = {...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")}; }
+  catch { state = {...defaultState}; }
+  if (!Array.isArray(state.personalGoals)) state.personalGoals = [];
+  const pad = n => String(n).padStart(2,"0");
+  const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const today = () => dayKey(new Date());
+  const todayKey = today();
+  const doneToday = () => state.completed.filter(x => x.date === todayKey).map(x => x.id);
+  const isDone = id => state.completed.some(x => x.id === id && x.date === todayKey);
+  const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const completedCount = () => state.completed.length;
+  const level = () => {
+    const n = state.points;
+    if (n >= 200) return "Florescendo";
+    if (n >= 100) return "Em evolução";
+    if (n >= 40) return "Cultivando";
+    return "Iniciante";
+  };
+  const toast = msg => {
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 2300);
+  };
+  function completeTask(id) {
+    if (isDone(id)) return;
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    state.completed.push({id, date:todayKey, xp:task.xp});
+    state.points += task.xp;
+    save(); render(); toast("Atividade registrada. Um passo de cada vez! ✨");
+  }
+  function undoTask(id) {
+    const idx = state.completed.findIndex(x => x.id === id && x.date === todayKey);
+    if (idx < 0) return;
+    const [entry] = state.completed.splice(idx, 1);
+    const task = tasks.find(t => t.id === id);
+    const xp = Number.isFinite(entry.xp) ? entry.xp : (task ? task.xp : 0);
+    state.points = Math.max(0, state.points - xp);
+    save(); render(); toast(`Atividade desmarcada. −${xp} XP.`);
+  }
+  function renderProfile() {
+    const name = (state.profileName || "").trim();
+    document.getElementById("profileName").textContent = name || "Minha jornada";
+    document.getElementById("welcomeHeading").textContent = name ? `Seu bem-estar merece atenção, ${name}.` : "Seu bem-estar merece atenção.";
+    document.getElementById("pageTitle").textContent = name ? `Olá, ${name}! Que bom ter você aqui.` : pageInfo.inicio[0];
+  }
+  function openProfileEditor() {
+    const overlay = document.getElementById("welcomeOverlay");
+    document.getElementById("onboardingTitle").textContent = state.profileName ? "Atualize seu perfil" : "Boas-vindas ao Meu Melhor Eu!";
+    document.getElementById("startJourney").textContent = state.profileName ? "Salvar alterações" : "Começar minha jornada";
+    document.getElementById("participantName").value = state.profileName || "";
+    overlay.classList.add("show");
+    setTimeout(() => document.getElementById("participantName").focus(), 50);
+  }
+  function closeProfileEditor() {
+    document.getElementById("welcomeOverlay").classList.remove("show");
+  }
+  function renderStats() {
+    document.getElementById("pointsValue").textContent = state.points + " XP";
+    document.getElementById("completedValue").textContent = completedCount();
+    document.getElementById("levelValue").textContent = level();
+    document.getElementById("achievementPoints").textContent = state.points + " XP";
+    document.getElementById("achievementCompleted").textContent = completedCount();
+  }
+  function renderTasks() {
+    const todayTasks = tasks.slice(0,5);
+    const done = todayTasks.filter(t => isDone(t.id)).length;
+    document.getElementById("progressLabel").textContent = `${done} de ${todayTasks.length} concluídos`;
+    document.getElementById("progressFill").style.width = `${done/todayTasks.length*100}%`;
+    document.getElementById("todayTasks").innerHTML = todayTasks.map(t => `
+      <div class="task ${isDone(t.id)?"done":""}" data-task="${t.id}" role="button" tabindex="0" aria-label="${t.title}, ${isDone(t.id)?"concluído, clique para desmarcar":"marcar como concluído"}">
+        <div class="check">${isDone(t.id)?"✓":""}</div><div class="task-copy"><strong>${t.title}</strong><small>${t.category}</small></div><div class="xp">+${t.xp} XP</div>${isDone(t.id)?`<button type="button" class="undo-btn" data-undo="${t.id}" aria-label="Desfazer: ${t.title}">Desfazer</button>`:""}
+      </div>`).join("");
+    document.querySelectorAll("[data-task]").forEach(el => {
+      const action = () => isDone(el.dataset.task) ? undoTask(el.dataset.task) : completeTask(el.dataset.task);
+      el.addEventListener("click", action);
+      el.addEventListener("keydown", e => { if(e.target!==el) return; if(e.key==="Enter"||e.key===" ") {e.preventDefault();action();} });
+    });
+    document.getElementById("challengeGrid").innerHTML = tasks.map(t => `
+      <article class="card challenge">
+        <div class="challenge-top"><div class="challenge-icon ${t.tone}">${t.icon}</div><span class="tag">${t.category}</span></div>
+        <h3>${t.title}</h3><p>${t.desc}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:5px">
+          <span class="xp">+${t.xp} XP</span>
+          <div style="display:flex;gap:7px;align-items:center"><button class="${isDone(t.id)?"secondary":"primary"}" data-complete="${t.id}" ${isDone(t.id)?"disabled":""}>${isDone(t.id)?"Concluído ✓":"Concluir desafio"}</button>${isDone(t.id)?`<button type="button" class="undo-btn" data-undo="${t.id}" aria-label="Desfazer: ${t.title}">Desfazer</button>`:""}</div>
+        </div>
+      </article>`).join("");
+    document.querySelectorAll("[data-complete]").forEach(b => b.addEventListener("click",()=>completeTask(b.dataset.complete)));
+    document.querySelectorAll("[data-undo]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); undoTask(b.dataset.undo); }));
+  }
+  function renderMood() {
+    const mood = state.moods[todayKey];
+    document.querySelectorAll("[data-mood]").forEach(b => b.classList.toggle("selected", b.dataset.mood===mood));
+    document.getElementById("moodFeedback").textContent = mood ? `Registro de hoje: ${mood}. Obrigado por reservar esse momento.` : "Seu registro é privado neste dispositivo.";
+  }
+  function renderJournal() {
+    const entries = [...state.journal].reverse();
+    document.getElementById("entryCount").textContent = `${entries.length} ${entries.length===1?"registro":"registros"}`;
+    document.getElementById("journalEntries").innerHTML = entries.length ? entries.map(e => `
+      <div class="entry"><time>${new Date(e.date).toLocaleString("pt-BR",{dateStyle:"medium",timeStyle:"short"})}</time>
+      ${e.prompt?`<div class="muted" style="margin-top:5px">Pergunta: ${escapeHtml(e.prompt)}</div>`:""}
+      <p>${escapeHtml(e.text)}</p></div>`).join("") : '<p class="muted">Suas reflexões salvas aparecerão aqui.</p>';
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function renderGoals() {
+    const goals = state.personalGoals || [];
+    const count = goals.length;
+    const completed = goals.filter(g => g.done).length;
+    document.getElementById("goalCount").textContent = `${count} ${count===1?"meta":"metas"} · ${completed} concluída${completed===1?"":"s"}`;
+    const list = document.getElementById("goalList");
+    if (!count) {
+      list.innerHTML = '<div class="empty-state">Suas metas aparecerão aqui. Comece adicionando uma meta pequena e possível. 🌱</div>';
+      return;
+    }
+    list.innerHTML = [...goals].reverse().map(goal => `
+      <article class="goal-item ${goal.done?"done":""}" data-goal-row="${goal.id}">
+        <button class="goal-check" type="button" data-toggle-goal="${goal.id}" aria-label="${goal.done?"Reabrir":"Concluir"} meta">${goal.done?"✓":""}</button>
+        <div class="goal-copy">
+          <strong>${escapeHtml(goal.title)}</strong>
+          ${goal.description?`<p>${escapeHtml(goal.description)}</p>`:""}
+          <small>${goal.dueDate?`Prazo: ${new Date(goal.dueDate+"T12:00:00").toLocaleDateString("pt-BR")}`:"Sem prazo definido"} · ${goal.done?"Concluída":"Em andamento"}</small>
+        </div>
+        <div class="goal-actions"><button class="danger-btn" type="button" data-delete-goal="${goal.id}">Excluir</button></div>
+      </article>`).join("");
+    document.querySelectorAll("[data-toggle-goal]").forEach(button => button.addEventListener("click", () => {
+      const goal = state.personalGoals.find(g => g.id === button.dataset.toggleGoal);
+      if (!goal) return;
+      goal.done = !goal.done;
+      save(); renderGoals(); toast(goal.done ? "Meta marcada como concluída. Parabéns pelo passo! 🌱" : "Meta voltou para a lista em andamento.");
+    }));
+    document.querySelectorAll("[data-delete-goal]").forEach(button => button.addEventListener("click", () => {
+      state.personalGoals = state.personalGoals.filter(g => g.id !== button.dataset.deleteGoal);
+      save(); renderGoals(); toast("Meta excluída.");
+    }));
+  }
+  function addPersonalGoal() {
+    const title = document.getElementById("goalTitle").value.trim();
+    const description = document.getElementById("goalDescription").value.trim();
+    const dueDate = document.getElementById("goalDate").value;
+    if (!title) { toast("Escreva o nome da sua meta."); document.getElementById("goalTitle").focus(); return; }
+    if (!Array.isArray(state.personalGoals)) state.personalGoals = [];
+    state.personalGoals.push({id:`goal_${Date.now()}_${Math.random().toString(16).slice(2,7)}`, title:title.slice(0,90), description:description.slice(0,400), dueDate, done:false, createdAt:new Date().toISOString()});
+    save();
+    document.getElementById("goalTitle").value = "";
+    document.getElementById("goalDescription").value = "";
+    document.getElementById("goalDate").value = "";
+    renderGoals(); toast("Sua meta foi adicionada. Você consegue avançar um passo de cada vez! ✨");
+  }
+  function renderBadges() {
+    const total = completedCount();
+    const badges = [
+      ["🌱","Primeiro passo","Conclua sua primeira atividade.",total>=1],
+      ["🌿","Criando raízes","Conclua 5 atividades.",total>=5],
+      ["🌼","Em florescimento","Conclua 10 atividades.",total>=10],
+      ["💚","Constância gentil","Conclua 20 atividades.",total>=20],
+      ["✍️","Voz interior","Salve sua primeira reflexão.",state.journal.length>=1],
+      ["🪞","Olhar para si","Salve 5 reflexões.",state.journal.length>=5]
+    ];
+    document.getElementById("badgeGrid").innerHTML = badges.map(b=>`
+      <div class="card badge-card ${b[3]?"":"locked"}"><div class="badge-art">${b[0]}</div><h3>${b[1]}</h3><p>${b[2]}</p></div>`).join("");
+  }
+  const moodEmoji = {"Muito bem":"😄","Tranquilo":"🙂","Neutro":"😐","Cansado":"😔","Difícil":"😟"};
+  let calYear = Number(todayKey.slice(0,4)), calMonth = Number(todayKey.slice(5,7)) - 1, selectedDay = todayKey;
+  const cap = str => str.charAt(0).toUpperCase() + str.slice(1);
+  const entryDayKey = e => dayKey(new Date(e.date));
+  function dayData(key) {
+    return {
+      tasks: state.completed.filter(x => x.date === key),
+      mood: state.moods[key] || "",
+      entries: state.journal.filter(e => entryDayKey(e) === key)
+    };
+  }
+  function renderCalendar() {
+    const first = new Date(calYear, calMonth, 1);
+    const total = new Date(calYear, calMonth + 1, 0).getDate();
+    const monthName = first.toLocaleDateString("pt-BR", {month:"long"});
+    document.getElementById("calTitle").textContent = cap(`${monthName} de ${calYear}`);
+    let html = "";
+    for (let i = 0; i < first.getDay(); i++) html += '<div aria-hidden="true"></div>';
+    for (let d = 1; d <= total; d++) {
+      const key = `${calYear}-${pad(calMonth+1)}-${pad(d)}`;
+      const info = dayData(key);
+      const nT = info.tasks.length, nJ = info.entries.length;
+      const parts = [];
+      if (nT) parts.push(`${nT} desafio${nT===1?"":"s"}`);
+      if (info.mood) parts.push(`humor: ${info.mood}`);
+      if (nJ) parts.push(`${nJ} reflexã${nJ===1?"o":"es"}`);
+      const label = `${d} de ${monthName}${key===todayKey?" (hoje)":""}: ${parts.length?parts.join(", "):"sem registros"}`;
+      html += `<button type="button" class="cal-day${key===todayKey?" today":""}${key===selectedDay?" selected":""}${key>todayKey?" future":""}" data-day="${key}" aria-label="${label}" aria-pressed="${key===selectedDay}">
+        <div class="cal-top"><span class="cal-num">${d}</span><span class="cal-mood">${moodEmoji[info.mood]||""}</span></div>
+        <div class="cal-inds">${nT?`<span class="cal-ind task">${nT}</span>`:""}${nJ?`<span class="cal-ind diary">✎</span>`:""}</div>
+      </button>`;
+    }
+    document.getElementById("calGrid").innerHTML = html;
+    renderDayDetail();
+  }
+  function renderDayDetail() {
+    const [y, m, d] = selectedDay.split("-").map(Number);
+    const label = new Date(y, m-1, d).toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+    const info = dayData(selectedDay);
+    const isFuture = selectedDay > todayKey;
+    const xp = info.tasks.reduce((sum, x) => sum + (Number.isFinite(x.xp) ? x.xp : 0), 0);
+    const tasksHtml = info.tasks.length ? info.tasks.map(x => {
+      const t = tasks.find(k => k.id === x.id);
+      return `<div class="day-item"><div class="day-icon ${t?t.tone:"mint"}">${t?t.icon:"✓"}</div><strong>${t?t.title:escapeHtml(x.id)}</strong><span class="xp">+${Number.isFinite(x.xp)?x.xp:0} XP</span></div>`;
+    }).join("") : '<div class="day-empty">Nenhum desafio concluído neste dia.</div>';
+    const moodHtml = info.mood ? `<div class="day-mood"><span>${moodEmoji[info.mood]||"🙂"}</span>${escapeHtml(info.mood)}</div>` : '<div class="day-empty">Sem registro de humor neste dia.</div>';
+    const entriesHtml = info.entries.length ? [...info.entries].sort((a,b) => new Date(a.date) - new Date(b.date)).map(e => `
+      <div class="day-entry"><time>${new Date(e.date).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</time>
+      ${e.prompt?`<div class="muted" style="margin-top:5px">Pergunta: ${escapeHtml(e.prompt)}</div>`:""}
+      <p>${escapeHtml(e.text)}</p></div>`).join("") : '<div class="day-empty">Nenhuma reflexão salva neste dia.</div>';
+    document.getElementById("dayDetail").innerHTML = `
+      <div class="card-head"><div><h2 class="day-title">${cap(label)}</h2><div class="muted" style="margin-top:5px">${selectedDay===todayKey?"Hoje":(isFuture?"Dia futuro":"Registros do dia")}</div></div></div>
+      ${isFuture ? '<div class="day-empty">Este dia ainda não chegou. Quando chegar, seus registros aparecerão aqui.</div>' : `
+      <div class="day-section"><h3>Desafios${info.tasks.length?` · ${xp} XP`:""}</h3>${tasksHtml}</div>
+      <div class="day-section"><h3>Humor</h3>${moodHtml}</div>
+      <div class="day-section"><h3>Diário</h3>${entriesHtml}</div>`}`;
+  }
+  function goToMonth(delta) {
+    const dt = new Date(calYear, calMonth + delta, 1);
+    calYear = dt.getFullYear(); calMonth = dt.getMonth();
+    renderCalendar();
+  }
+  function render() { renderStats();renderTasks();renderMood();renderJournal();renderGoals();renderBadges();renderDailyQuote();renderCalendar(); }
+  const pageInfo = {
+    inicio:["Olá! Que bom ter você aqui.","Pequenas atitudes também são grandes conquistas."],
+    desafios:["Desafios de autocuidado","Escolha atividades que façam sentido para você."],
+    metas:["Minhas metas pessoais","Acompanhe objetivos que fazem sentido para sua jornada."],
+    diario:["Diário de autoestima","Um espaço de reflexão e autoconhecimento."],
+    calendario:["Calendário","Reveja seus dias, um de cada vez."],
+    conquistas:["Minhas conquistas","Reconheça cada passo da sua jornada."]
+  };
+  function showPage(name) {
+    document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
+    document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+    document.getElementById("pageTitle").textContent=pageInfo[name][0];
+    document.getElementById("pageSubtitle").textContent=pageInfo[name][1];
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  document.getElementById("editProfile").addEventListener("click", openProfileEditor);
+  document.getElementById("startJourney").addEventListener("click",()=>{
+    const name = document.getElementById("participantName").value.trim();
+    if(!name) { toast("Digite como gostaria de ser chamado(a).");document.getElementById("participantName").focus();return; }
+    state.profileName = name.slice(0,40);
+    save();renderProfile();closeProfileEditor();
+    toast("Perfil salvo. Que bom ter você por aqui! 🌱");
+  });
+  document.getElementById("participantName").addEventListener("keydown",e=>{ if(e.key==="Enter") document.getElementById("startJourney").click(); });
+  document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+  document.querySelectorAll("[data-mood]").forEach(b=>b.addEventListener("click",()=>{
+    state.moods[todayKey]=b.dataset.mood;save();renderMood();renderCalendar();toast("Seu sentimento foi registrado.");
+  }));
+  document.getElementById("addGoal").addEventListener("click", addPersonalGoal);
+  document.getElementById("goalTitle").addEventListener("keydown",e=>{ if(e.key==="Enter") addPersonalGoal(); });
+  document.getElementById("saveJournal").addEventListener("click",()=>{
+    const text=document.getElementById("journalText").value.trim();
+    const prompt=document.getElementById("journalPrompt").value.trim();
+    if(!text) { toast("Escreva uma reflexão antes de salvar.");return; }
+    state.journal.push({text,prompt,date:new Date().toISOString()});
+    save();document.getElementById("journalText").value="";document.getElementById("journalPrompt").value="";
+    renderJournal();renderCalendar();renderBadges();toast("Reflexão salva neste dispositivo. 💚");
+  });
+  document.getElementById("calPrev").addEventListener("click", () => goToMonth(-1));
+  document.getElementById("calNext").addEventListener("click", () => goToMonth(1));
+  document.getElementById("calToday").addEventListener("click", () => {
+    calYear = Number(todayKey.slice(0,4)); calMonth = Number(todayKey.slice(5,7)) - 1; selectedDay = todayKey;
+    renderCalendar();
+  });
+  document.getElementById("calGrid").addEventListener("click", e => {
+    const btn = e.target.closest("[data-day]");
+    if (!btn) return;
+    selectedDay = btn.dataset.day;
+    renderCalendar();
+  });
+  document.getElementById("todayLabel").textContent = new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+  render();
+  renderProfile();
+  if(!state.profileName) openProfileEditor();
+})();
+</script>
+</body>
+</html>
